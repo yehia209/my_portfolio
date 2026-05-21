@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yehia Khalaf | Data & BI Portfolio</title>
+  <meta name="description" content="Premium data and BI portfolio of Yehia Khalaf, full-cycle data analyst and BI specialist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      --bg-primary: #0B0F19;
+      --bg-secondary: #0D1117;
+      --bg-surface: #111827;
+      --bg-card: #141B2D;
+      --accent-blue: #3B82F6;
+      --accent-cyan: #06B6D4;
+      --accent-violet: #8B5CF6;
+      --text-primary: #F9FAFB;
+      --text-secondary: #9CA3AF;
+      --text-muted: #4B5563;
+      --border-subtle: rgba(255,255,255,0.06);
+      --border-accent: rgba(59,130,246,0.25);
+      --gradient-hero: linear-gradient(135deg, #0B0F19 0%, #0D1B2E 50%, #0B0F19 100%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    .container-x {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: clamp(1.5rem, 5vw, 2.5rem);
+    }
+
+    .section {
+      padding-block: clamp(5rem, 10vw, 9rem);
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent-blue);
+      z-index: 1100;
+      will-change: width;
+    }
+
+    .cursor-dot {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      pointer-events: none;
+      z-index: 1200;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: transform 60ms linear, width 180ms ease, height 180ms ease, opacity 180ms ease;
+      mix-blend-mode: screen;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: background 220ms ease, border-color 220ms ease, backdrop-filter 220ms ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      background: rgba(11,15,25,0.9);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      color: var(--accent-blue);
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding-bottom: 3px;
+      border-bottom: 2px solid transparent;
+      transition: color 220ms ease, border-color 220ms ease;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-blue);
+    }
+
+    .cv-btn {
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      border-radius: 999px;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.8rem;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: none;
+      width: 44px;
+      height: 44px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 2px;
+      background: var(--text-primary);
+      transition: transform 220ms ease, opacity 220ms ease;
+    }
+
+    .hamburger span:nth-child(1) { top: 14px; }
+    .hamburger span:nth-child(2) { top: 21px; }
+    .hamburger span:nth-child(3) { top: 28px; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-panel {
+      display: none;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(11,15,25,0.95);
+      backdrop-filter: blur(18px);
+      padding: 0.8rem 0 1rem;
+    }
+
+    .mobile-panel a {
+      display: block;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.65rem 0;
+      min-height: 44px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--gradient-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4rem;
+      width: 100%;
+      padding-top: 96px;
+      padding-bottom: 4rem;
+    }
+
+    .hero-left { flex: 1 1 60%; }
+    .hero-right {
+      flex: 1 1 40%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      line-height: 0.95;
+    }
+
+    .hero-tagline {
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .pill {
+      border: 1px solid rgba(59,130,246,0.3);
+      background: rgba(59,130,246,0.1);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: #BFDBFE;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      min-height: 48px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.2rem;
+      transition: transform 220ms ease, background 220ms ease, border-color 220ms ease;
+      border: 1px solid transparent;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: white;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: transform 220ms ease, color 220ms ease, border-color 220ms ease, background 220ms ease;
+      text-decoration: none;
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .hero-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(#0B0F19, #0B0F19) padding-box,
+                  linear-gradient(135deg, #3B82F6, #06B6D4, #8B5CF6) border-box;
+      border: 3px solid transparent;
+      box-shadow: 0 0 0 1px rgba(59,130,246,0.2), 0 0 35px rgba(59,130,246,0.25);
+    }
+
+    .hero-photo img {
+      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      color: var(--text-secondary);
+      transition: opacity 220ms ease;
+    }
+
+    .chev {
+      width: 18px;
+      height: 18px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      margin: 0 auto;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+
+    .stat-num {
+      color: var(--accent-blue);
+      font-size: clamp(2rem,4vw,3rem);
+      line-height: 1;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .stack-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card, .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .skill-card {
+      padding: 24px;
+    }
+
+    .skill-icon {
+      font-size: 2rem;
+      color: var(--accent-blue);
+      margin-bottom: 0.8rem;
+      line-height: 1;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .advanced { color: #22D3EE; border: 1px solid rgba(6,182,212,0.28); background: rgba(6,182,212,0.1); }
+    .intermediate { color: #A78BFA; border: 1px solid rgba(139,92,246,0.25); background: rgba(139,92,246,0.1); }
+
+    .flagship {
+      margin-top: 2rem;
+      background: linear-gradient(135deg, #0D1B35, #111827);
+      border: 1px solid rgba(139,92,246,0.4);
+      border-radius: 20px;
+      padding: clamp(2rem,5vw,4rem);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    }
+
+    .flagship-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .flag-badge {
+      background: rgba(139,92,246,0.15);
+      color: #A78BFA;
+      border: 1px solid rgba(139,92,246,0.4);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .plain-link {
+      color: #BFDBFE;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(59,130,246,0.5);
+      padding-bottom: 2px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .flagship h3 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    .flag-subtitle {
+      margin: 0.4rem 0 0.8rem;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    .domain-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .media-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #0B0F19;
+    }
+
+    .image-wrap {
+      aspect-ratio: 16 / 9;
+      background: #111827;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      cursor: zoom-in;
+    }
+
+    .img-grid {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .img-grid .image-wrap img {
+      transition: transform 300ms ease;
+    }
+
+    .img-grid .image-wrap:hover img {
+      transform: scale(1.04);
+    }
+
+    .cases-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .case-card {
+      padding: 28px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .domain-badge {
+      background: rgba(6,182,212,0.1);
+      color: #06B6D4;
+      border: 1px solid rgba(6,182,212,0.25);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .strength-badge {
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      white-space: nowrap;
+      border: 1px solid;
+    }
+
+    .strength-Critical { color: #F87171; background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.25); }
+    .strength-Very-High { color: #A78BFA; background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.25); }
+    .strength-High { color: #60A5FA; background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.25); }
+    .strength-Medium-High { color: #22D3EE; background: rgba(6,182,212,0.1); border-color: rgba(6,182,212,0.25); }
+    .strength-Medium { color: #9CA3AF; background: rgba(107,114,128,0.1); border-color: rgba(107,114,128,0.25); }
+
+    .case-title {
+      margin: 0.8rem 0 0.65rem;
+      font-size: clamp(1.1rem,2vw,1.35rem);
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .tag-list {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .tag {
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .kpi strong {
+      display: block;
+      color: var(--accent-blue);
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+
+    .kpi span {
+      display: block;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 0.9rem 0;
+    }
+
+    .case-text {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .expand-btn {
+      margin-top: 0.65rem;
+      border: none;
+      background: transparent;
+      color: var(--accent-blue);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 0;
+      min-height: 44px;
+    }
+
+    .expand-panel {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 420ms ease;
+    }
+
+    .embed-shell {
+      margin-top: 0.9rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #0B0F19;
+      min-height: 240px;
+    }
+
+    .tableau-shell {
+      min-height: 450px;
+    }
+
+    .contact-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--text-primary);
+      margin-bottom: 0.8rem;
+      min-height: 52px;
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+
+    .form-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      min-height: 48px;
+      font: inherit;
+      margin-bottom: 0.85rem;
+    }
+
+    .input:focus {
+      border-color: var(--accent-blue);
+      outline: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 10px;
+      background: var(--accent-blue);
+      color: white;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 220ms ease, background 220ms ease;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 0;
+      background: var(--bg-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.3rem;
+      flex-wrap: wrap;
+    }
+
+    .back-top {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 500ms ease-out, transform 500ms ease-out;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1300;
+      padding: 1rem;
+    }
+
+    .lightbox img {
+      max-width: min(1100px, 95vw);
+      max-height: 90vh;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    @media (max-width: 1023px) {
+      .hero-inner { gap: 2rem; }
+      .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cases-grid { grid-template-columns: 1fr; }
+      .img-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 767px) {
+      .nav-links { display: none; }
+      .hamburger { display: inline-block; }
+      .mobile-panel.show { display: block; }
+      .hero-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-right { order: -1; }
+      .pill-row, .cta-row, .social-row { justify-content: center; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stack-grid { grid-template-columns: 1fr; }
+      .img-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 0.35rem;
+      }
+      .img-grid .image-wrap {
+        min-width: 82%;
+        scroll-snap-align: start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero::before {
+        animation: gridShift 20s linear infinite;
+      }
+      .hero-photo {
+        animation: glow 3s ease-in-out infinite alternate;
+      }
+      .scroll-indicator {
+        animation: bob 1.8s ease-in-out infinite;
+      }
+      .btn:hover { transform: scale(1.02); }
+      .skill-card:hover, .case-card:hover, .contact-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--border-accent);
+      }
+      .case-card:hover {
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      }
+      .submit-btn:hover {
+        background: #2563EB;
+        transform: scale(1.01);
+      }
+    }
+
+    @keyframes gridShift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 60px 60px, 60px 60px; }
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 0 1px rgba(59,130,246,0.2), 0 0 18px rgba(59,130,246,0.2); }
+      to { box-shadow: 0 0 0 1px rgba(59,130,246,0.4), 0 0 36px rgba(139,92,246,0.32); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.75; }
+      50% { transform: translate(-50%, 8px); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container-x nav-inner">
+      <a href="#hero" class="logo">YK</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+        <a href="https://drive.google.com/uc?export=download&id=1_YHtIwMbs-V3mzyf6k81goNs1PLvy_j1" download class="cv-btn">↓ CV</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobilePanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <div class="container-x">
+        <a href="#about" data-mobile-link="about">About</a>
+        <a href="#projects" data-mobile-link="projects">Projects</a>
+        <a href="#contact" data-mobile-link="contact">Contact</a>
+        <a href="https://drive.google.com/uc?export=download&id=1_YHtIwMbs-V3mzyf6k81goNs1PLvy_j1" download class="cv-btn" style="margin-top: 0.35rem;">↓ CV</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container-x hero-inner">
+        <div class="hero-left reveal">
+          <p class="eyebrow" style="margin-bottom: 1rem;">FULL-CYCLE DATA ANALYST & BI SPECIALIST</p>
+          <h1 class="hero-name">Yehia Khalaf</h1>
+          <p class="hero-tagline">Transforming raw data into executive-grade intelligence.</p>
+          <div class="pill-row">
+            <span class="pill">SQL</span>
+            <span class="pill">Power BI</span>
+            <span class="pill">Tableau</span>
+            <span class="pill">Python</span>
+            <span class="pill">Excel</span>
+            <span class="pill">C++</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">View My Work →</a>
+            <a class="btn btn-secondary" href="https://drive.google.com/uc?export=download&id=1_YHtIwMbs-V3mzyf6k81goNs1PLvy_j1" download>↓ Download CV</a>
+          </div>
+          <div class="social-row" id="heroSocial"></div>
+        </div>
+        <div class="hero-right reveal">
+          <div class="hero-photo" role="img" aria-label="Yehia Khalaf profile photo">
+            <img
+              src="https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1T3zLdeim9zvNWhJIhZdpV1ehsy5Mi_bL&w=320&h=320&fit=cover"
+              alt="Yehia Khalaf"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x450/111827/3B82F6?text=Dashboard+Preview'"
+              decoding="async"
+              style="width:100%;height:100%;object-fit:cover;"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator" id="scrollIndicator" aria-hidden="true"><div class="chev"></div></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container-x">
+        <p class="eyebrow reveal">ABOUT ME</p>
+        <h2 class="section-title reveal">Engineer. Analyst. Builder.</h2>
+        <div class="about-grid">
+          <div class="reveal">
+            <p style="color:var(--text-secondary);margin:0;max-width:68ch;">
+              I'm a Computer Science student and Full-Cycle Data Analyst who bridges the gap between raw, chaotic data and high-impact executive dashboards. My edge is combining CS engineering logic with deep business domain literacy - whether that's auditing $299M credit portfolios in banking, tracking 1.74M call center operations in e-commerce, or mapping 150K mobility rides in transportation.
+              <br /><br />
+              I don't just build dashboards. I engineer intelligence.
+            </p>
+          </div>
+          <div class="stats-grid reveal" id="statsGrid">
+            <article class="stat-card"><p class="stat-num" data-counter="12" data-suffix="+">0</p><div class="stat-label">Projects Delivered</div></article>
+            <article class="stat-card"><p class="stat-num" data-counter="6">0</p><div class="stat-label">Business Domains</div></article>
+            <article class="stat-card"><p class="stat-num" data-counter="1740000" data-format="compact" data-suffix="+">0</p><div class="stat-label">Records Processed</div></article>
+            <article class="stat-card"><p class="stat-num" data-counter="5">0</p><div class="stat-label">Core BI Tools</div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack" style="padding-top:0;">
+      <div class="container-x">
+        <p class="eyebrow reveal">TECHNICAL ARSENAL</p>
+        <h2 class="section-title reveal">Tools I Master</h2>
+        <div class="stack-grid" id="stackGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container-x">
+        <div class="flagship reveal" id="flagship"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container-x">
+        <p class="eyebrow reveal">ENTERPRISE CASE STUDIES</p>
+        <h2 class="section-title reveal">Real Problems. Real Data. Real Impact.</h2>
+        <div class="cases-grid" id="casesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container-x">
+        <p class="eyebrow reveal">GET IN TOUCH</p>
+        <h2 class="section-title reveal">Let's Build Something.</h2>
+        <p class="reveal" style="margin:0.7rem 0 0;color:var(--text-secondary);">Open to analyst roles, BI consulting, and data-driven collaborations.</p>
+        <div class="contact-grid">
+          <div class="reveal">
+            <p style="margin:0 0 1rem;color:var(--text-secondary);">Location: Egypt 🇪🇬</p>
+            <p style="margin:0 0 1rem;color:var(--text-secondary);">WhatsApp: <a class="plain-link" href="https://wa.me/201028056862" target="_blank" rel="noopener">wa.me/201028056862</a></p>
+            <div id="contactSocial"></div>
+          </div>
+          <div class="form-panel reveal">
+            <form id="contactForm">
+              <input class="input" type="text" name="name" placeholder="Name" required />
+              <input class="input" type="email" name="email" placeholder="Email" required />
+              <textarea class="input" name="message" rows="5" placeholder="Message" required></textarea>
+              <button class="submit-btn" type="submit">Send Message →</button>
+              <p id="formSuccess" style="display:none;margin:0.85rem 0 0;color:#22c55e;font-weight:500;">✓ Message sent! I'll get back to you soon.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container-x footer-inner">
+      <div>
+        <p style="margin:0;font-weight:600;">Yehia Khalaf</p>
+        <p style="margin:0.35rem 0 0;color:var(--text-secondary);">© 2025 · Built with data in mind.</p>
+        <div class="social-row" id="footerSocial" style="margin-top:0.8rem;"></div>
+      </div>
+      <a class="back-top" href="#hero">↑ Back to Top</a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img src="" alt="Expanded project media" id="lightboxImg" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x450/111827/3B82F6?text=Dashboard+Preview'" decoding="async" style="width:100%;height:100%;object-fit:cover;" />
+  </div>
+
+  <script>
+    const socials = [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/yehia209',
+        color: '#ffffff',
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 5.02 3.25 9.29 7.77 10.8.57.1.78-.24.78-.54 0-.27-.01-.97-.02-1.9-3.16.69-3.82-1.52-3.82-1.52-.52-1.3-1.27-1.66-1.27-1.66-1.03-.71.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.66 1.23 3.31.94.1-.73.4-1.23.72-1.51-2.52-.28-5.17-1.26-5.17-5.62 0-1.25.45-2.27 1.17-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.63 1.58.24 2.74.12 3.03.73.8 1.17 1.82 1.17 3.07 0 4.37-2.66 5.33-5.2 5.61.41.35.77 1.03.77 2.08 0 1.5-.01 2.72-.01 3.08 0 .3.21.65.79.54 4.51-1.52 7.76-5.79 7.76-10.8C23.25 5.48 18.27.5 12 .5Z"/></svg>'
+      },
+      {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/in/yehia-khalaf-5b98443a2',
+        color: '#0A66C2',
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.5 8h4V24h-4V8Zm7.5 0h3.83v2.18h.05c.53-1 1.83-2.18 3.77-2.18C19.2 8 21 10.24 21 14.03V24h-4v-8.42c0-2.01-.04-4.6-2.8-4.6-2.8 0-3.24 2.19-3.24 4.45V24H7V8Z"/></svg>'
+      },
+      {
+        label: 'Tableau',
+        href: 'https://share.google/g2CAY2QwBOVRo54oq',
+        color: '#E97627',
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.4 2h3.2v4.2h-3.2V2Zm0 15.8h3.2V22h-3.2v-4.2ZM2 10.4h4.2v3.2H2v-3.2Zm15.8 0H22v3.2h-4.2v-3.2ZM6.4 6.4h3.2v3.2H6.4V6.4Zm8 0h3.2v3.2h-3.2V6.4Zm-8 8h3.2v3.2H6.4v-3.2Zm8 0h3.2v3.2h-3.2v-3.2Zm-4-4h3.2v3.2h-3.2v-3.2Z"/></svg>'
+      },
+      {
+        label: 'WhatsApp',
+        href: 'https://wa.me/201028056862',
+        color: '#25D366',
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.97c0 2.11.55 4.17 1.6 5.98L0 24l6.21-1.63a11.9 11.9 0 0 0 5.84 1.49h.01c6.59 0 11.96-5.37 11.96-11.97 0-3.2-1.25-6.2-3.5-8.4Zm-8.46 18.35h-.01a9.9 9.9 0 0 1-5.05-1.39l-.36-.21-3.69.97.99-3.6-.24-.37a9.88 9.88 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 7c0 5.46-4.45 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.78-.88-2.06-.97-.27-.1-.47-.15-.67.15s-.76.97-.93 1.17c-.17.2-.35.22-.65.08-.3-.15-1.25-.46-2.37-1.46-.87-.78-1.46-1.74-1.63-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.5h-.57c-.2 0-.53.08-.8.38s-1.06 1.03-1.06 2.52 1.08 2.93 1.23 3.13c.15.2 2.12 3.24 5.14 4.55.72.31 1.28.5 1.72.64.73.23 1.4.2 1.93.12.59-.09 1.78-.73 2.03-1.44.25-.7.25-1.3.17-1.44-.08-.13-.28-.2-.58-.35Z"/></svg>'
+      }
+    ];
+
+    const skills = [
+      { icon: '🗄️', name: 'SQL Server', desc: 'Relational Database Architecture', level: 'Advanced' },
+      { icon: '📊', name: 'Power BI', desc: 'Advanced DAX & Data Modeling', level: 'Advanced' },
+      { icon: '📈', name: 'Tableau', desc: 'Visual Analytics & Storytelling', level: 'Advanced' },
+      { icon: '📑', name: 'Excel', desc: 'Power Query & Pivot Tables', level: 'Advanced' },
+      { icon: '🐍', name: 'Python', desc: 'Pandas · NumPy · Matplotlib', level: 'Intermediate' },
+      { icon: '⚙️', name: 'C++', desc: 'Data Structures & Algorithms', level: 'Intermediate' }
+    ];
+
+    const flagship = {
+      title: 'YK SQL Academy',
+      subtitle: 'Gamified SQL Server Learning Platform',
+      narrative: 'A production-ready web application that gamifies SQL Server education through a 3-tier progressive learning path. Features a custom interactive SQL coding simulation engine (SQL Labs), XP tracking systems (+1325 XP), dynamic leaderboards, a comprehensive engineering interview preparation framework, and a full achievement system designed to keep learners engaged and progressing.',
+      video: 'https://www.youtube.com/embed/dDjaJKmQ6XM?autoplay=1&mute=1&loop=1&playlist=dDjaJKmQ6XM&controls=1&rel=0',
+      live: 'https://sql-academy-yehia-el-fakhry.vercel.app/',
+      domainTags: ['EdTech', 'Full-Stack', 'Database Administration', 'Product Design'],
+      images: [
+        { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=11vWeypQW8DhuQ9jYlT_AZLVwX2YFv4RX', id: '11vWeypQW8DhuQ9jYlT_AZLVwX2YFv4RX' },
+        { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1-YPKyqfNnmvvrmztkwTzE9UVyfRPxy8a', id: '1-YPKyqfNnmvvrmztkwTzE9UVyfRPxy8a' },
+        { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=17Ro7YaZRQIiT1LNMbaGc0lvjmt8h-bbz', id: '17Ro7YaZRQIiT1LNMbaGc0lvjmt8h-bbz' },
+        { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1S6C0szqmJrtROV2qFGWdrbohCGE_5A78', id: '1S6C0szqmJrtROV2qFGWdrbohCGE_5A78' },
+        { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1XhHmMLO3KIRTpdXJijRyORO3oklRuELO', id: '1XhHmMLO3KIRTpdXJijRyORO3oklRuELO' },
+        { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1YW9GWqPIlidtsMaVNYVe_djBvXa9_S70', id: '1YW9GWqPIlidtsMaVNYVe_djBvXa9_S70' },
+        { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1upjPd_ZB0SlUbkp1_Y81pcKnqHBXTTZ_', id: '1upjPd_ZB0SlUbkp1_Y81pcKnqHBXTTZ_' }
+      ],
+      linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7462201529249361922?collapsed=1'
+    };
+
+    const cases = [
+      {
+        title: 'Enterprise Banking Operations | Banque Misr',
+        domain: 'FinTech / Credit Risk Analytics',
+        strength: 'Critical',
+        tech: ['Power BI', 'Advanced DAX', 'Relational Modeling'],
+        kpis: ['$299M Portfolio', '1,240 Accounts', '50 Defaulted Facilities'],
+        narrative: 'Audited a macro $299M portfolio in Total Balances across 1.24K accounts. Built a detailed credit risk matrix segmenting a $237M Loan Portfolio across 600 active facilities to isolate 50 defaulted accounts. Uncovered localized wealth anomalies - Mansoura holds the highest liquidity density ($78M), outperforming Cairo ($55M).',
+        video: 'https://www.youtube.com/embed/nTStiIb9ofQ?autoplay=1&mute=1&loop=1&playlist=nTStiIb9ofQ&controls=1&rel=0',
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=15Y8KZ1ZmZSbqoKcZxxrPMqUpeh1lVcMZ', id: '15Y8KZ1ZmZSbqoKcZxxrPMqUpeh1lVcMZ' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1ZqXhgsyCiIjid76G5_i-WoXlBDf45Ckz', id: '1ZqXhgsyCiIjid76G5_i-WoXlBDf45Ckz' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1gqGFACQ68sbvAf4xmICSGretva04bEhi', id: '1gqGFACQ68sbvAf4xmICSGretva04bEhi' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1rwOmbZPTP_ZkYx2mCtFvmoYag00WU-vZ', id: '1rwOmbZPTP_ZkYx2mCtFvmoYag00WU-vZ' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1z6X1VWFOwIEh74Oi_eHoo_r2x4GuujAs', id: '1z6X1VWFOwIEh74Oi_eHoo_r2x4GuujAs' }
+        ],
+        linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7450275654329229312?collapsed=1'
+      },
+      {
+        title: 'Omnichannel Call Center Performance | Salla Platform',
+        domain: 'E-commerce Operations & CX',
+        strength: 'High',
+        tech: ['Power BI', 'Advanced DAX', 'WFM KPI Architecture'],
+        kpis: ['1.74M Calls', '91.06% Service Level', '18.8K Dropped Calls'],
+        narrative: 'Cleaned and processed a massive real-world operational log of 1.74M total support calls. Calculated strict WFM metrics (91.06% Service Level, 9.22s ASA). Isolated Ramadan seasonal demand peaks that drove 18.8K dropped calls - Project B responsible for 61.54% of total drops.',
+        video: 'https://www.youtube.com/embed/kQaJLsT58QA?autoplay=1&mute=1&loop=1&playlist=kQaJLsT58QA&controls=1&rel=0',
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1URsniEQb-zH8koheUAYzZjq7GrP9WWKk', id: '1URsniEQb-zH8koheUAYzZjq7GrP9WWKk' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1XknDGCBLz7v0vJO0uFYBZ9thfzcqT29f', id: '1XknDGCBLz7v0vJO0uFYBZ9thfzcqT29f' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1dTsoLjBsEdWEbwngE_8GUyFXwaJ43-p2', id: '1dTsoLjBsEdWEbwngE_8GUyFXwaJ43-p2' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1z7Avy30c1IqzpN5hasY0GeUm_xG8FgHr', id: '1z7Avy30c1IqzpN5hasY0GeUm_xG8FgHr' }
+        ],
+        linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7431895975436111872?collapsed=1'
+      },
+      {
+        title: 'Clinical Outcomes Dashboard | Ahl Masr Burn Hospital',
+        domain: 'Healthcare Analytics / Clinical Informatics',
+        strength: 'Very-High',
+        tech: ['Tableau Desktop', 'Advanced Excel Preprocessing'],
+        kpis: ['108 Trauma Cases', '7.41% Mortality Index', '34.26% ICU Admission Rate'],
+        narrative: 'Transformed raw medical intake files into a clinical governance dashboard tracking 108 intensive trauma cases. Mapped a 7.41% Mortality Index and 34.26% ICU Rate. Isolated LoS bottlenecks averaging 21 days - directly impacting hospital resource allocation and surgery cost margins ($1M+ matrix).',
+        video: 'https://www.youtube.com/embed/hYzI0CUl2Go?autoplay=1&mute=1&loop=1&playlist=hYzI0CUl2Go&controls=1&rel=0',
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1v2oecyv4P2eVv5y3SIXD_FbP1pyMnSS_', id: '1v2oecyv4P2eVv5y3SIXD_FbP1pyMnSS_' }
+        ],
+        tableau: 'https://public.tableau.com/views/BUrn_HOSPITAL/Dashboard1?:showVizHome=no',
+        linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7427062117909970944?collapsed=1'
+      },
+      {
+        title: 'Enterprise Retail Performance | Adidas US Market',
+        domain: 'Retail Logistics & Omnichannel Sales',
+        strength: 'High',
+        tech: ['Tableau Desktop', 'Multi-Channel Matrix Analytics'],
+        kpis: ['$900M Revenue', '2.4M Units', '42.3% Operating Margin'],
+        narrative: 'Monitored a $900M top-line revenue portfolio across 2.4M units. Audited a 42.3% Operating Margin. Benchmarked performance across major distributors - Walmart, Amazon, and Foot Locker - across purchasing models and regional channels.',
+        video: 'https://www.youtube.com/embed/SUfrqH1Vd0s?autoplay=1&mute=1&loop=1&playlist=SUfrqH1Vd0s&controls=1&rel=0',
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1m2qAK7VYZJjZhF6RSVsVcnihgeQEPnNq', id: '1m2qAK7VYZJjZhF6RSVsVcnihgeQEPnNq' }
+        ],
+        tableau: 'https://public.tableau.com/views/PZC7KRM48?:showVizHome=no',
+        linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7425606906573959168?collapsed=1'
+      },
+      {
+        title: 'End-to-End Retail Sales Dashboard | MISUO Furniture',
+        domain: 'Manufacturing & Local E-commerce Sales',
+        strength: 'High',
+        tech: ['Microsoft Excel', 'Power Query', 'Pivot Tables', 'Advanced Cleaning'],
+        kpis: ['1M+ EGP Revenue', 'Alexandria #1 Region', 'Full Data Reconstruction'],
+        narrative: 'Overcame a heavily fragmented manufacturing sales log - massive missing rows, typos, and structural chaos. Built custom Excel cleaning models from scratch and engineered a dark-themed executive dashboard revealing Alexandria as the top revenue region and "Black" as the dominant product variant.',
+        imageOnly: true,
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1CTeaYV51Ou-HG0xCEdhR2MJARIol47m-', id: '1CTeaYV51Ou-HG0xCEdhR2MJARIol47m-' }
+        ],
+        linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:share:7414081944319184897?collapsed=1'
+      },
+      {
+        title: 'Supply Chain & Stock Analysis | Retail Pharmacy',
+        domain: 'Supply Chain / Inventory Management',
+        strength: 'High',
+        tech: ['Power BI', 'ABC Classification Logic', 'Power Query'],
+        kpis: ['$725K Inventory', '134 SKUs', '56 Critical Stockouts'],
+        narrative: 'Applied ABC Classification Methodology across 134 medication profiles to segment a $725K inventory. Automated risk triggers flagged 56 critical medications at 100% stockout risk and isolated dangerous vendor-dependency on supplier "Al-Manar".',
+        video: 'https://www.youtube.com/embed/oDrfWvxIzyE?autoplay=1&mute=1&loop=1&playlist=oDrfWvxIzyE&controls=1&rel=0',
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1QemgY2PFIDQjwBRz3xXpqXlbsYDXFXsA', id: '1QemgY2PFIDQjwBRz3xXpqXlbsYDXFXsA' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1Yr1utvAe7CIn44QC7CkC7rqS6oEMazWa', id: '1Yr1utvAe7CIn44QC7CkC7rqS6oEMazWa' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1wQ0C2nuPn6aoq6ejuqQdeQDk3LTQ5qOW', id: '1wQ0C2nuPn6aoq6ejuqQdeQDk3LTQ5qOW' }
+        ],
+        linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7434618555117146112?collapsed=1'
+      },
+      {
+        title: 'Marketing Campaign Intelligence | Air Canada / NLA Airline',
+        domain: 'Aviation & Travel / Growth Marketing Analytics',
+        strength: 'Medium-High',
+        tech: ['Power BI', 'Multi-page Navigation', 'Loyalty Analytics'],
+        kpis: ['509K Flights', '16.7K Loyalty Members', '$7.99K Avg CLV'],
+        narrative: 'Processed 509K total flights to audit a loyalty marketing campaign. Tracked 16.7K members at $7.99K average CLV. Proved Bachelor\'s degree holders drive 632 new signups. Mapped aggressive summer peaks - July: 64K flights / 97M KM traveled.',
+        video: 'https://www.youtube.com/embed/RDonNuUD0iE?autoplay=1&mute=1&loop=1&playlist=RDonNuUD0iE&controls=1&rel=0',
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=12P8HyBwPXDlkPgL_p3z0FHSptPpwVCqH', id: '12P8HyBwPXDlkPgL_p3z0FHSptPpwVCqH' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=15ovE_O9jB3Hs8yrsQx_-i5gIArxLZofA', id: '15ovE_O9jB3Hs8yrsQx_-i5gIArxLZofA' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1SnN-jrWcujzRPWynvM8mFcsOUYMdSIlM', id: '1SnN-jrWcujzRPWynvM8mFcsOUYMdSIlM' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1USOxxzd9mG2V73KCafcOabbcE5dcN2wK', id: '1USOxxzd9mG2V73KCafcOabbcE5dcN2wK' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1dJgJWpYcj249nlc4x_nZMyQr3-Eo2pVl', id: '1dJgJWpYcj249nlc4x_nZMyQr3-Eo2pVl' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1rw2BJshlZ1H6kzpdOgRA-NdXE2UwsXKd', id: '1rw2BJshlZ1H6kzpdOgRA-NdXE2UwsXKd' }
+        ],
+        linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7445617385866342400?collapsed=1'
+      },
+      {
+        title: 'Workforce Optimization & People Analytics | Corporate Workspace',
+        domain: 'Human Resources / People Analytics',
+        strength: 'Medium-High',
+        tech: ['Tableau Desktop', 'Behavioral Churn Tracking'],
+        kpis: ['1,470 Employees', '16% Attrition Rate', '2.7/4.0 Satisfaction Index'],
+        narrative: 'Audited a workforce of 1,470 employees - 16% voluntary attrition (238 departures). Correlated Job Satisfaction Index 2.7/4.0 with churn velocity, isolating the 18-35 age bracket and laboratory/sales roles as critical flight-risk centers.',
+        video: 'https://www.youtube.com/embed/TskwRfD8ikk?autoplay=1&mute=1&loop=1&playlist=TskwRfD8ikk&controls=1&rel=0',
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1ajoK3PPQ7RGyHpfSCZSOO9M8yV4l2vSE', id: '1ajoK3PPQ7RGyHpfSCZSOO9M8yV4l2vSE' }
+        ],
+        tableau: 'https://public.tableau.com/views/SALESDASHBOARD_17694688877340/Dashboard1?:showVizHome=no'
+      },
+      {
+        title: 'Mobility Operations Analytics | Uber Fleet Performance',
+        domain: 'Mobility & TransportTech / Fleet Operations',
+        strength: 'Very-High',
+        tech: ['Power BI', 'Semantic Modeling', 'Advanced DAX'],
+        kpis: ['150K Rides', '$51.8M Revenue', '62% Completion Rate'],
+        narrative: 'Analyzed 150K rides totaling $51.8M in revenue. Completion rate: 62%. Isolated critical fleet scarcity - CTAT: 29.15 min average assignment time, VTAT: 8.46 min arrival time. Mapped 18% driver cancellation rate causing 9K incomplete rides.',
+        video: 'https://www.youtube.com/embed/ZctdmBPqV_E?autoplay=1&mute=1&loop=1&playlist=ZctdmBPqV_E&controls=1&rel=0',
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=121GBVR8w0shSn1wpyShw5IQsugvFSgUv', id: '121GBVR8w0shSn1wpyShw5IQsugvFSgUv' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=16n_9nZZ1uswF-3sEfGirhhdOU095-EWs', id: '16n_9nZZ1uswF-3sEfGirhhdOU095-EWs' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1FDtqbl2umcaZZdXyPCPzmqS2z7nQyrTt', id: '1FDtqbl2umcaZZdXyPCPzmqS2z7nQyrTt' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1utCjrSdO503ilRzhVJXW4cyQDNRqugJH', id: '1utCjrSdO503ilRzhVJXW4cyQDNRqugJH' },
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1wTxiYWY_Ja0A9Ld1o_uIapC_JSjk4cZU', id: '1wTxiYWY_Ja0A9Ld1o_uIapC_JSjk4cZU' }
+        ],
+        linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7461165168396222464?collapsed=1'
+      },
+      {
+        title: 'Global Commercial Intelligence | Automotive Sales Matrix',
+        domain: 'International Sales Operations',
+        strength: 'Medium',
+        tech: ['Tableau Desktop', 'Time-Series Pattern Mapping'],
+        kpis: ['$10.03M Global Sales', '2,823 Transactions', 'Medium Deals = Highest Share'],
+        narrative: 'Evaluated $10.03M across 2,823 international transactions. Mapped cyclical demand patterns proving Medium-sized corporate deals capture the highest revenue market share - outperforming volatile bulk large-scale accounts.',
+        video: 'https://www.youtube.com/embed/u8BAPtiTaKw?autoplay=1&mute=1&loop=1&playlist=u8BAPtiTaKw&controls=1&rel=0',
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1Q1YPRU4cSVRIPZqud6KoBV-TmB1Ipiw4', id: '1Q1YPRU4cSVRIPZqud6KoBV-TmB1Ipiw4' }
+        ],
+        tableau: 'https://public.tableau.com/views/HR_DASHBOARD_17695587057680/Dashboard2?:showVizHome=no',
+        linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7422642704226037760?collapsed=1'
+      },
+      {
+        title: 'Regional Education Analytics | Beni-Suef Public Sector Census',
+        domain: 'Public Sector Governance / Academic Analytics',
+        strength: 'High',
+        tech: ['Tableau Desktop', 'Regional Geospatial Segmentation'],
+        kpis: ['65,403 Students', '453 Schools', 'El-Wasta: 59.87% Success Rate'],
+        narrative: 'Aggregated official census records for 65,403 students across 453 schools in Beni-Suef governorate. Isolated El-Wasta directorate as a critical underperformer (59.87% success rate). Built an interactive seat-number lookup tool for instant student record parsing.',
+        video: 'https://www.youtube.com/embed/S5GQ52a01z0?autoplay=1&mute=1&loop=1&playlist=S5GQ52a01z0&controls=1&rel=0',
+        images: [
+          { src: 'https://wsrv.nl/?url=drive.google.com/uc%3Fexport%3Dview%26id=1QWYWhDcervYc3sTTeEzPpueX7alvR2U8', id: '1QWYWhDcervYc3sTTeEzPpueX7alvR2U8' }
+        ],
+        tableau: 'https://public.tableau.com/views/Book1_17700616544930/Dashboard1?:showVizHome=no',
+        linkedin: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7424181320827858944?collapsed=1'
+      }
+    ];
+
+    function socialHtml(social) {
+      return `<a class="social-link" href="${social.href}" target="_blank" rel="noopener" aria-label="${social.label}" data-hover-color="${social.color}">${social.icon}</a>`;
+    }
+
+    function contactSocialHtml(social) {
+      return `<a class="contact-card" href="${social.href}" target="_blank" rel="noopener"><span style="display:flex;align-items:center;gap:.65rem;"><span style="color:${social.color};display:inline-flex;">${social.icon}</span><span>${social.label}</span></span><span style="color:var(--text-secondary);">→</span></a>`;
+    }
+
+    function buildImage(src, id, altText) {
+      const fallbackText = encodeURIComponent(altText || 'Dashboard Preview');
+      return `<div class="image-wrap" style="aspect-ratio:16/9;background:#111827;border-radius:10px;overflow:hidden;"><img src="${src}" alt="${altText}" loading="lazy" decoding="async" onerror="failoverImage(this,'${id}','${fallbackText}')" style="width:100%;height:100%;object-fit:cover;" /></div>`;
+    }
+
+    function buildYouTubeFrame(src, title) {
+      return `<div class="media-frame" style="margin-top:.75rem;"><iframe src="${src}" title="${title} video" allow="autoplay; encrypted-media" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:none;border-radius:10px;"></iframe></div>`;
+    }
+
+    function linkedinEmbed(url, title) {
+      return `<div class="embed-shell" style="display:flex;justify-content:center;align-items:flex-start;"><iframe src="${url}" title="${title} LinkedIn post" loading="lazy" style="width:100%;max-width:504px;height:539px;border:none;border-radius:10px;"></iframe></div>`;
+    }
+
+    function tableauEmbed(url, title) {
+      return `<div class="embed-shell tableau-shell"><iframe src="${url}" title="${title} Tableau dashboard" loading="lazy" style="width:100%;min-height:450px;aspect-ratio:16/10;border:none;"></iframe></div>`;
+    }
+
+    function renderSkills() {
+      const stackGrid = document.getElementById('stackGrid');
+      stackGrid.innerHTML = skills.map((skill, idx) => `
+        <article class="skill-card reveal tilt" style="transition-delay:${idx * 70}ms">
+          <div class="skill-icon">${skill.icon}</div>
+          <h3 style="margin:0 0 .35rem;font-size:1.08rem;font-weight:600;">${skill.name}</h3>
+          <p style="margin:0 0 .85rem;color:var(--text-secondary);font-size:.92rem;">${skill.desc}</p>
+          <span class="level-badge ${skill.level === 'Advanced' ? 'advanced' : 'intermediate'}">${skill.level}</span>
+        </article>
+      `).join('');
+    }
+
+    function renderFlagship() {
+      const el = document.getElementById('flagship');
+      const imgs = flagship.images.map((img) => buildImage(img.src, img.id, `${flagship.title} preview`)).join('');
+      el.innerHTML = `
+        <div class="flagship-top">
+          <span class="flag-badge">Flagship Project</span>
+          <a class="plain-link" href="${flagship.live}" target="_blank" rel="noopener">↗ Live Site</a>
+        </div>
+        <h3>${flagship.title}</h3>
+        <p class="flag-subtitle">${flagship.subtitle}</p>
+        <div class="domain-tags">${flagship.domainTags.map(t => `<span>${t}</span>`).join('<span>·</span>')}</div>
+        <p style="margin:0 0 1rem;color:var(--text-secondary);max-width:90ch;">${flagship.narrative}</p>
+        <div class="media-frame">
+          <iframe src="${flagship.video}" allow="autoplay; encrypted-media" allowfullscreen loading="lazy" title="YK SQL Academy Video" style="width:100%;aspect-ratio:16/9;border:none;border-radius:14px;"></iframe>
+        </div>
+        <div class="img-grid">${imgs}</div>
+        <div class="embed-shell" style="display:flex;justify-content:center;align-items:flex-start;margin-top:1rem;">
+          <iframe src="${flagship.linkedin}" title="YK SQL Academy LinkedIn" loading="lazy" height="539" width="504" style="border:none;border-radius:12px;max-width:100%;"></iframe>
+        </div>
+      `;
+    }
+
+    function renderCases() {
+      const grid = document.getElementById('casesGrid');
+      grid.innerHTML = cases.map((item, idx) => {
+        const firstImage = item.images[0] ? buildImage(item.images[0].src, item.images[0].id, `${item.title} primary`) : '';
+        const restImages = item.images.slice(1).map((img) => buildImage(img.src, img.id, `${item.title} preview`)).join('');
+        const hasExpandable = restImages || item.linkedin || item.tableau;
+        return `
+          <article class="case-card reveal tilt" data-case-index="${idx}" style="transition-delay:${(idx % 6) * 70}ms">
+            <div class="meta-row">
+              <span class="domain-badge">${item.domain}</span>
+              <span class="strength-badge strength-${item.strength}">${item.strength.replace('-', ' ')}</span>
+            </div>
+            <h3 class="case-title">${item.title}</h3>
+            <div class="tag-list">${item.tech.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+            <div class="kpi-row">
+              ${item.kpis.map((kpi) => {
+                const split = kpi.split('|');
+                return `<div class="kpi"><strong>${split[0].trim()}</strong><span>KPI</span></div>`;
+              }).join('')}
+            </div>
+            <div class="divider"></div>
+            <p class="case-text">${item.narrative}</p>
+            <div class="divider"></div>
+            ${item.imageOnly ? '' : buildYouTubeFrame(item.video, item.title)}
+            <div class="img-grid" style="margin-top:.85rem;">${firstImage}</div>
+            ${hasExpandable ? `<button class="expand-btn" data-expand="${idx}" aria-expanded="false">▼ View Full Case Study</button>` : ''}
+            ${hasExpandable ? `
+              <div class="expand-panel" id="expand-${idx}">
+                ${restImages ? `<div class="img-grid" style="margin-top:.2rem;">${restImages}</div>` : ''}
+                ${item.tableau ? `<div data-lazy-embed="tableau" data-src="${item.tableau}" data-title="${item.title}"></div>` : ''}
+                ${item.linkedin ? `<div data-lazy-embed="linkedin" data-src="${item.linkedin}" data-title="${item.title}"></div>` : ''}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function failoverImage(img, fileId, text) {
+      if (!img.dataset.fallbackStep) {
+        img.dataset.fallbackStep = 'secondary';
+        img.src = `https://images.weserv.nl/?url=drive.google.com/uc?export=view&id=${fileId}`;
+        return;
+      }
+      img.onerror = null;
+      img.src = `https://placehold.co/800x450/111827/3B82F6?text=${text}`;
+    }
+    window.failoverImage = failoverImage;
+
+    function initSocialRows() {
+      document.getElementById('heroSocial').innerHTML = socials.map(socialHtml).join('');
+      document.getElementById('footerSocial').innerHTML = socials.map(socialHtml).join('');
+      document.getElementById('contactSocial').innerHTML = socials.map(contactSocialHtml).join('');
+      document.querySelectorAll('.social-link').forEach((link) => {
+        const color = link.dataset.hoverColor;
+        link.addEventListener('mouseenter', () => {
+          link.style.borderColor = color;
+          link.style.color = color;
+          link.style.background = 'rgba(255,255,255,0.02)';
+        });
+        link.addEventListener('mouseleave', () => {
+          link.style.borderColor = 'var(--border-subtle)';
+          link.style.color = 'var(--text-secondary)';
+          link.style.background = 'transparent';
+        });
+      });
+    }
+
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach((el, i) => {
+        el.style.transitionDelay = `${(i % 4) * 70}ms`;
+        observer.observe(el);
+      });
+    }
+
+    function initCounters() {
+      const counters = document.querySelectorAll('[data-counter]');
+      const format = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = Number(el.dataset.counter || 0);
+          const suffix = el.dataset.suffix || '';
+          const compact = el.dataset.format === 'compact';
+          const duration = 1300;
+          const start = performance.now();
+          const step = (now) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(target * eased);
+            el.textContent = `${compact ? format.format(val) : val.toLocaleString()}${suffix}`;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+          observer.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      counters.forEach((c) => observer.observe(c));
+    }
+
+    function initNavbar() {
+      const navbar = document.getElementById('navbar');
+      const progress = document.getElementById('scrollProgress');
+      const scrollIndicator = document.getElementById('scrollIndicator');
+      const onScroll = () => {
+        const y = window.scrollY;
+        navbar.classList.toggle('scrolled', y > 50);
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${h > 0 ? (y / h) * 100 : 0}%`;
+        scrollIndicator.style.opacity = y > 80 ? '0' : '1';
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const sections = ['about', 'projects', 'contact'].map((id) => document.getElementById(id));
+      const links = document.querySelectorAll('.nav-link');
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => link.classList.toggle('active', link.dataset.nav === entry.target.id));
+        });
+      }, { rootMargin: '-40% 0px -45% 0px', threshold: 0.01 });
+      sections.forEach((section) => section && spy.observe(section));
+
+      const burger = document.getElementById('hamburger');
+      const panel = document.getElementById('mobilePanel');
+      burger.addEventListener('click', () => {
+        const open = !panel.classList.contains('show');
+        panel.classList.toggle('show', open);
+        burger.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', String(open));
+      });
+      panel.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          panel.classList.remove('show');
+          burger.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    function initTilt() {
+      document.querySelectorAll('.tilt').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          const rx = ((y - r.height / 2) / (r.height / 2)) * -5;
+          const ry = ((x - r.width / 2) / (r.width / 2)) * 5;
+          card.style.transform = `perspective(1000px) rotateX(${Math.max(-6, Math.min(6, rx)).toFixed(2)}deg) rotateY(${Math.max(-6, Math.min(6, ry)).toFixed(2)}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    function initExpands() {
+      document.querySelectorAll('[data-expand]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.expand;
+          const panel = document.getElementById(`expand-${idx}`);
+          const isOpen = panel.style.maxHeight && panel.style.maxHeight !== '0px';
+          if (isOpen) {
+            panel.style.maxHeight = '0px';
+            btn.textContent = '▼ View Full Case Study';
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            panel.querySelectorAll('[data-lazy-embed]').forEach((holder) => {
+              if (holder.dataset.loaded) return;
+              const type = holder.dataset.lazyEmbed;
+              const src = holder.dataset.src;
+              const title = holder.dataset.title;
+              holder.innerHTML = type === 'tableau' ? tableauEmbed(src, title) : linkedinEmbed(src, title);
+              holder.dataset.loaded = 'true';
+            });
+            panel.style.maxHeight = panel.scrollHeight + 40 + 'px';
+            btn.textContent = '▲ Collapse';
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    function initLightbox() {
+      const box = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      document.body.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLImageElement)) return;
+        if (!target.closest('.image-wrap')) return;
+        img.src = target.src;
+        box.style.display = 'flex';
+        box.setAttribute('aria-hidden', 'false');
+      });
+      const close = () => {
+        box.style.display = 'none';
+        box.setAttribute('aria-hidden', 'true');
+        img.src = '';
+      };
+      box.addEventListener('click', close);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+    }
+
+    function initCursor() {
+      if (window.matchMedia('(max-width: 1024px)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cursor = document.getElementById('cursorDot');
+      cursor.style.opacity = '1';
+      window.addEventListener('mousemove', (e) => {
+        cursor.style.transform = `translate(${e.clientX - 5}px, ${e.clientY - 5}px)`;
+      });
+      document.querySelectorAll('a,button').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          cursor.style.width = '20px';
+          cursor.style.height = '20px';
+          cursor.style.opacity = '0.6';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.style.width = '10px';
+          cursor.style.height = '10px';
+          cursor.style.opacity = '1';
+        });
+      });
+    }
+
+    function initForm() {
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        success.style.display = 'block';
+        form.reset();
+      });
+    }
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    initSocialRows();
+    renderSkills();
+    renderFlagship();
+    renderCases();
+    initReveal();
+    if (!reduceMotion) {
+      initCounters();
+    } else {
+      document.querySelectorAll('[data-counter]').forEach((el) => {
+        const target = Number(el.dataset.counter || 0);
+        const suffix = el.dataset.suffix || '';
+        if (el.dataset.format === 'compact') {
+          el.textContent = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(target) + suffix;
+        } else {
+          el.textContent = target.toLocaleString() + suffix;
+        }
+      });
+    }
+    initNavbar();
+    if (!reduceMotion) initTilt();
+    initExpands();
+    initLightbox();
+    if (!reduceMotion) initCursor();
+    initForm();
+  </script>
+</body>
+</html>
